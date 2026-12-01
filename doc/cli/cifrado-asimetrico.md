@@ -15,6 +15,8 @@ Por ejemplo, si deseas enviar un mensaje confidencial a un amigo, necesitas su c
 
 **Recuerda:** la clave pública se comparte; la clave privada se protege.
 
+Encripta utiliza [Encripta-Go](https://github.com/opendesarrollo/encripta-go), su motor criptográfico de código abierto, que permite proteger mensajes mediante X25519, ML-KEM-768 y ML-KEM-1024, en combinación con el cifrado autenticado AES-256-GCM.
+
 ## 2. Antes de comenzar
 
 Para utilizar esta funcionalidad necesitas disponer del ejecutable de **Encripta CLI**.
@@ -82,7 +84,7 @@ Es el archivo que puedes compartir con amigos, familiares o compañeros de traba
 
 Es el archivo que utilizarás para leer los mensajes cifrados que recibas.
 
-Los archivos generados utilizan la extensión `.seg` y sus nombres son indicados por Encripta al finalizar la operación.
+Los archivos generados utilizan la extensión `.enc` y sus nombres son indicados por Encripta al finalizar la operación.
 
 **Importante:** no compartas tu clave privada ni olvides tu contraseña. Si las pierdes, podrías perder el acceso a tus mensajes.
 
@@ -111,9 +113,9 @@ Clave privada propia:
 
 **Clave privada propia:** ingresa el nombre de tu clave privada, que utilizarás para leer los mensajes recibidos.
 
-Escribe los nombres sin la extensión `.seg`, ya que Encripta la agrega al buscar los archivos.
+Escribe los nombres sin la extensión `.enc`, ya que Encripta la agrega al buscar los archivos.
 
-**Paso 3.** Al finalizar, Encripta guardará la configuración en el archivo `config.seg`.
+**Paso 3.** Al finalizar, Encripta guardará la configuración en el archivo `config.enc`.
 
 ### Consultar la configuración
 
@@ -185,7 +187,7 @@ Ingresa el mensaje:
 Mensaje: Hola María, la contraseña del documento que acordamos es Primavera2026.
 ```
 
-Encripta generará un archivo protegido con extensión `.seg`.
+Encripta generará un archivo protegido con extensión `.enc`.
 
 Puedes compartirlo por correo electrónico, WhatsApp u otro medio.
 
@@ -213,9 +215,9 @@ Esta función permite recuperar el contenido de un mensaje cifrado que otra pers
 encripta estado
 ```
 
-**Paso 3.** Ejecuta el comando de descifrado, indicando el nombre del archivo sin la extensión `.seg`.
+**Paso 3.** Ejecuta el comando de descifrado, indicando el nombre del archivo sin la extensión `.enc`.
 
-Por ejemplo, para descifrar `mensaje.seg`:
+Por ejemplo, para descifrar `mensaje.enc`:
 
 ```bash
 encripta descifrar mensaje
@@ -241,7 +243,7 @@ Si los datos son correctos, Encripta mostrará el mensaje original.
 
 ### Ejemplo
 
-María te envía un archivo llamado `mensaje.seg`.
+María te envía un archivo llamado `mensaje.enc`.
 
 Ejecutas:
 

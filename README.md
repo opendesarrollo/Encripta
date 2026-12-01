@@ -13,11 +13,13 @@
 
 **Protege tus mensajes y comparte información confidencial de forma sencilla, privada y sin complicaciones.**
 
-Encripta es una aplicación de escritorio que permite cifrar y descifrar mensajes mediante claves públicas y privadas. Está diseñada para que cualquier persona pueda proteger su información, sin necesidad de tener conocimientos avanzados de informática o seguridad digital.
+Encripta es una aplicación que permite cifrar y descifrar información mediante tecnologías criptográficas modernas. Está diseñada para que cualquier persona pueda proteger su información, sin necesidad de tener conocimientos avanzados de informática o seguridad digital.
+
+Disponible mediante una interfaz gráfica y línea de comandos, Encripta incorpora un motor criptográfico de código abierto con soporte para criptografía convencional y poscuántica.
 
 Tu información se procesa directamente en tu dispositivo, sin necesidad de enviarla a servidores externos.
 
-**[Descargar Encripta](https://github.com/opendesarrollo/Encripta/releases) | [Consultar documentación](#documentación)**
+**[Descargar Encripta](https://github.com/opendesarrollo/Encripta/releases) | [Consultar documentación](#documentación) | [Motor criptográfico](https://github.com/opendesarrollo/encripta-go)**
 
 ---
 
@@ -34,10 +36,12 @@ Pero ¿qué sucede cuando esa información llega a manos equivocadas?
 - **Funciona sin Internet:** cifra y descifra directamente en tu dispositivo.
 - **Comparte con facilidad:** envía archivos protegidos mediante WhatsApp, correo electrónico u otros medios.
 - **Sin cuentas obligatorias:** no necesitas registrarte ni proporcionar información personal para utilizarlo.
+- **Tecnología criptográfica moderna:** incorpora esquemas de cifrado convencional y poscuántico.
+- **Transparencia tecnológica:** su motor criptográfico es de código abierto y puede ser consultado y revisado públicamente.
 
 ## ¿Qué puedes hacer con Encripta?
 
-Actualmente, Encripta permite proteger mensajes utilizando un sistema de claves públicas y privadas.
+Encripta permite proteger información mediante cifrado, utilizando contraseñas o un sistema de claves públicas y privadas, según las funcionalidades disponibles en cada versión.
 
 ### Crear tus propias claves
 
@@ -111,6 +115,50 @@ El destinatario utiliza su clave privada y contraseña para descifrar el archivo
 
 ---
 
+## Motor criptográfico de código abierto
+
+Encripta utiliza [**Encripta-Go**](https://github.com/opendesarrollo/encripta-go) como motor criptográfico, una biblioteca de código abierto desarrollada en Go por OpenDesarrollo.
+
+Aunque el código fuente de la aplicación es privado, su motor criptográfico está disponible públicamente, permitiendo que desarrolladores, investigadores y profesionales de seguridad conozcan, estudien y revisen su implementación.
+
+Creemos que la protección de la información debe estar respaldada por tecnologías criptográficas conocidas, documentadas y transparentes.
+
+### Tecnologías criptográficas del motor
+
+| Tecnología | Funcionalidad |
+|---|---|
+| **AES-256-GCM** | Cifrado simétrico autenticado para proteger la confidencialidad e integridad de los datos. |
+| **Argon2id** | Derivación de claves criptográficas a partir de contraseñas. |
+| **X25519** | Intercambio de claves mediante criptografía de curvas elípticas. |
+| **ML-KEM-768** | Encapsulación de claves poscuántica. |
+| **ML-KEM-1024** | Encapsulación de claves poscuántica con un nivel de seguridad superior. |
+| **HKDF-SHA256** | Derivación de claves criptográficas a partir de secretos compartidos. |
+| **SHA-256** | Generación y verificación de hashes criptográficos. |
+| **One-Time Pad (OTP)** | Cifrado mediante claves aleatorias de un solo uso. |
+| **CSPRNG** | Generación de valores aleatorios criptográficamente seguros. |
+
+Estas tecnologías forman parte de las capacidades de Encripta-Go. Su utilización dentro de Encripta depende del esquema criptográfico seleccionado y de las funcionalidades disponibles en la aplicación.
+
+### Criptografía poscuántica
+
+El motor criptográfico incorpora ML-KEM-768 y ML-KEM-1024, mecanismos de encapsulación de claves diseñados para ofrecer resistencia frente a amenazas criptográficas asociadas con la computación cuántica.
+
+### Transparencia tecnológica
+
+El repositorio público de Encripta-Go permite consultar:
+
+- El código fuente del motor criptográfico.
+- Los algoritmos implementados.
+- La documentación técnica.
+- Los parámetros criptográficos.
+- Los ejemplos de utilización.
+- Las pruebas unitarias.
+- Las actualizaciones y mejoras de la biblioteca.
+
+**[Explorar el código fuente de Encripta-Go](https://github.com/opendesarrollo/encripta-go)**
+
+---
+
 ## Descargar Encripta
 
 Obtén las versiones disponibles desde el repositorio oficial de OpenDesarrollo.
@@ -141,11 +189,13 @@ Preparamos guías sencillas para acompañarte desde la creación de tus primeras
 
 Los manuales incluyen instrucciones paso a paso, ejemplos prácticos y recomendaciones para proteger tu información.
 
+Para conocer la documentación técnica de los algoritmos criptográficos, consulta el repositorio de [Encripta-Go](https://github.com/opendesarrollo/encripta-go).
+
 ---
 
 ## Tu privacidad es importante
 
-Encripta está desarrollado bajo tres principios fundamentales.
+Encripta está desarrollado bajo cuatro principios fundamentales.
 
 ### Privacidad por diseño
 
@@ -158,6 +208,10 @@ Tú decides qué información proteger, qué claves utilizar y con quién compar
 ### Independencia
 
 No necesitas crear una cuenta ni depender de servicios externos para cifrar o descifrar tus mensajes.
+
+### Transparencia tecnológica
+
+El motor criptográfico de Encripta es de código abierto. Su implementación y documentación técnica están disponibles públicamente, permitiendo conocer las tecnologías que respaldan las operaciones criptográficas de la aplicación.
 
 La protección de tus claves privadas, contraseñas y dispositivos sigue siendo fundamental para mantener segura tu información.
 
@@ -189,9 +243,21 @@ No. Tu clave privada debe permanecer bajo tu control. También debes proteger la
 
 Si no conservas un respaldo, podrías perder definitivamente el acceso a los mensajes cifrados para esa clave.
 
+### ¿Encripta utiliza criptografía poscuántica?
+
+Sí. Encripta incorpora los esquemas ML-KEM-768 y ML-KEM-1024 mediante su motor criptográfico Encripta-Go.
+
 ### ¿Encripta es de código abierto?
 
-No. Encripta es un software de código fuente privado. Este repositorio público está destinado a distribuir sus versiones ejecutables, documentación y actualizaciones.
+El código fuente de la aplicación Encripta es privado. Sin embargo, su motor criptográfico, [Encripta-Go](https://github.com/opendesarrollo/encripta-go), es de código abierto.
+
+Esta separación permite mantener públicamente disponibles las implementaciones criptográficas, su documentación técnica y sus pruebas unitarias, mientras que el código fuente de la aplicación permanece privado.
+
+Este repositorio público está destinado a distribuir las versiones ejecutables, documentación y actualizaciones de Encripta.
+
+### ¿Puedo revisar los algoritmos criptográficos?
+
+Sí. Puedes consultar el código fuente, la documentación técnica y las pruebas unitarias del motor criptográfico directamente en el repositorio oficial de [Encripta-Go](https://github.com/opendesarrollo/encripta-go).
 
 ---
 
@@ -209,7 +275,7 @@ Contribuir a un entorno digital en el que proteger información personal y confi
 
 Encripta es un proyecto en evolución.
 
-Continuaremos incorporando mejoras y nuevas funcionalidades orientadas a facilitar la protección de información.
+Continuaremos incorporando mejoras y nuevas funcionalidades orientadas a facilitar la protección de información, fortalecer sus capacidades criptográficas y mejorar la experiencia de usuario.
 
 Puedes consultar las versiones disponibles, novedades y actualizaciones en:
 
@@ -219,9 +285,12 @@ Puedes consultar las versiones disponibles, novedades y actualizaciones en:
 
 Tu experiencia nos ayuda a mejorar Encripta.
 
-Si encuentras algún problema o deseas proponer una nueva funcionalidad, puedes comunicarlo mediante el repositorio oficial.
+Si encuentras algún problema o deseas proponer una nueva funcionalidad, puedes comunicarlo mediante los repositorios oficiales.
 
-[Reportar un problema o sugerir una mejora](https://github.com/opendesarrollo/Encripta/issues)
+| Proyecto | Canal |
+|---|---|
+| Encripta | [Reportar un problema o sugerir una mejora](https://github.com/opendesarrollo/Encripta/issues) |
+| Encripta-Go | [Reportar un problema o sugerir una mejora del motor criptográfico](https://github.com/opendesarrollo/encripta-go/issues) |
 
 No incluyas contraseñas, claves privadas ni información confidencial en tus reportes.
 
@@ -232,10 +301,15 @@ No incluyas contraseñas, claves privadas ni información confidencial en tus re
 **Nombre:** Encripta  
 **Desarrollador:** OpenDesarrollo  
 **Modalidades:** Desktop y CLI  
-**Distribución:** Ejecutables de código fuente privado  
-**Repositorio oficial:** https://github.com/opendesarrollo/Encripta
+**Aplicación:** Código fuente privado  
+**Distribución:** Ejecutables públicos  
+**Motor criptográfico:** Encripta-Go  
+**Motor criptográfico de código abierto:** Sí  
+**Lenguaje del motor criptográfico:** Go  
+**Repositorio oficial:** https://github.com/opendesarrollo/Encripta  
+**Repositorio del motor criptográfico:** https://github.com/opendesarrollo/encripta-go  
 
-© 2026 OpenDesarrollo. Todos los derechos reservados.
+© 2026 OpenDesarrollo. Todos los derechos reservados sobre la aplicación Encripta. Encripta-Go se distribuye bajo su propia licencia de código abierto.
 
 ---
 

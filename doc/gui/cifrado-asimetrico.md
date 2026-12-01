@@ -1,3 +1,4 @@
+
 # Cifrado asimétrico
 
 **Encripta — Manual de usuario (Interfaz gráfica)**
@@ -14,6 +15,8 @@ Para hacerlo, Encripta utiliza dos claves relacionadas entre sí:
 Por ejemplo, si deseas enviar un mensaje confidencial a un amigo, necesitas su clave pública para protegerlo. Tu amigo podrá recuperar el mensaje utilizando su clave privada.
 
 **Recuerda:** la clave pública se comparte; la clave privada se protege.
+
+Encripta utiliza [Encripta-Go](https://github.com/opendesarrollo/encripta-go), su motor criptográfico de código abierto, que permite proteger mensajes mediante X25519, ML-KEM-768 y ML-KEM-1024, en combinación con el cifrado autenticado AES-256-GCM.
 
 ## 2. Crear tus claves
 
@@ -86,7 +89,7 @@ Supongamos que deseas enviar a María el siguiente mensaje:
 
 "Hola María, la contraseña del documento que acordamos es Primavera2026."
 
-Al cifrarlo, Encripta genera un archivo protegido con extensión `.seg`.
+Al cifrarlo, Encripta genera un archivo protegido con extensión `.enc`.
 
 Puedes enviar este archivo a María por correo electrónico, WhatsApp u otro medio.
 
@@ -108,7 +111,7 @@ Esta función permite recuperar el contenido de un mensaje cifrado que otra pers
 
 1. Abre Encripta.
 2. Selecciona **Descifrar mensaje**.
-3. Busca y selecciona el archivo `.seg` que recibiste.
+3. Busca y selecciona el archivo `.enc` que recibiste.
 4. Selecciona tu clave privada.
 5. Ingresa la contraseña correspondiente.
 6. Haz clic en **Descifrar mensaje**.
@@ -117,7 +120,7 @@ Si la información es correcta, Encripta mostrará el mensaje original.
 
 ### Ejemplo
 
-María te envía un archivo llamado `mensaje.seg`.
+María te envía un archivo llamado `mensaje.enc`.
 
 Al seleccionarlo y descifrarlo con tu clave privada, podrás leer el mensaje que María escribió originalmente.
 
